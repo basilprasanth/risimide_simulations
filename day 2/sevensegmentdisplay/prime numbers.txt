@@ -1,0 +1,46 @@
+// IOT Board Example - 7 Segment Prime Counter
+#include <stdio.h>
+#include "halo.h"
+
+// Helper function to check if a number is prime
+int is_prime(int n)
+{
+    if (n <= 1) {
+        return 0; // 0 and 1 are not prime
+    }
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            return 0; // Divisible by i, so not prime
+        }
+    }
+    return 1; // Prime number
+}
+
+int fw_main(void)
+{
+    int num = 0;
+
+    // Enable 7-segment display
+    WRITE_REGISTER(0x40000000, 0xFF);
+    WRITE_REGISTER(0x40000008, 0x00);
+
+    while (num < 100)
+    { 
+        if (is_prime(num)) 
+        {
+            int digit0 = num / 10;
+            int digit1 = num % 10;
+
+            // Display the prime number
+            WRITE_REGISTER(0x40000008, (digit1 << 4) | digit0);
+
+            // Visible delay only when a prime number is displayed
+            // Note: Increase to e.g. 500000 (0.5s) if counting is too fast on physical hardware
+            delay_us(50); 
+        }
+        
+        num = num + 1;
+    }
+
+    return 0;
+}
