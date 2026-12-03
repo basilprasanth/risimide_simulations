@@ -22,7 +22,7 @@ unsigned int angle_to_duty_us(unsigned int angle)
 /* Inverse kinematics */
 void inverse_kinematics(float x, float y, float* t1, float* t2)
 {
-    float d = (xx + yy - L1L1 - L2L2) / (2L1L2);
+    float d = (x*x + y*y - L1*L1 - L2*L2) / (2*L1*L2);
 
 
     if (d >  1.0) d =  1.0;
